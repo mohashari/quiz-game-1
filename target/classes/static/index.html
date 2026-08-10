@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TriviaVault | The Ultimate Quiz Experience</title>
+    <meta name="description" content="An elegant, modern, and engaging quiz application with live leaderboards, custom quiz creation, and real-time score tracking.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-container">
+        <!-- Navigation / Header -->
+        <header class="app-header">
+            <div class="logo" id="header-logo">
+                <i class="fa-solid fa-graduation-cap logo-icon"></i>
+                <span class="logo-text">Trivia<span class="highlight">Vault</span></span>
+            </div>
+            <div class="user-profile">
+                <i class="fa-solid fa-user-ninja user-icon"></i>
+                <input type="text" id="username-input" placeholder="Enter nickname..." value="TriviaPlayer">
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- VIEW: DASHBOARD -->
+            <section id="view-dashboard" class="view active">
+                <div class="dashboard-hero">
+                    <div class="hero-content">
+                        <h1>Expand Your Knowledge</h1>
+                        <p>Challenge yourself with our curated quizzes across technology, science, and history, or craft your own to test others!</p>
+                        <div class="hero-actions">
+                            <button id="btn-create-quiz-trigger" class="btn btn-primary">
+                                <i class="fa-solid fa-plus"></i> Create Quiz
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-layout">
+                    <!-- Quiz Section -->
+                    <div class="quiz-section">
+                        <div class="section-header">
+                            <h2>Available Quizzes</h2>
+                            <div class="filters" id="category-filters">
+                                <button class="filter-btn active" data-category="all">All</button>
+                                <!-- Categories dynamically loaded here -->
+                            </div>
+                        </div>
+                        <div class="quiz-grid" id="quiz-grid">
+                            <!-- Quizzes loaded dynamically -->
+                            <div class="quiz-card-skeleton"></div>
+                            <div class="quiz-card-skeleton"></div>
+                        </div>
+                    </div>
+
+                    <!-- Leaderboard Sidebar -->
+                    <aside class="leaderboard-sidebar">
+                        <div class="leaderboard-card">
+                            <div class="leaderboard-header">
+                                <h3><i class="fa-solid fa-trophy highlight"></i> Leaderboard</h3>
+                                <button id="btn-refresh-leaderboard" title="Refresh leaderboard"><i class="fa-solid fa-rotate"></i></button>
+                            </div>
+                            <div class="leaderboard-list" id="leaderboard-list">
+                                <!-- Leaderboard entries loaded dynamically -->
+                                <div class="leaderboard-skeleton"></div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- VIEW: PLAY QUIZ -->
+            <section id="view-play" class="view">
+                <div class="quiz-play-container">
+                    <div class="quiz-play-header">
+                        <button class="btn-back" id="btn-play-back">
+                            <i class="fa-solid fa-arrow-left"></i> Leave Quiz
+                        </button>
+                        <div class="timer-container">
+                            <i class="fa-solid fa-clock timer-icon"></i>
+                            <span id="timer-text">15s</span>
+                            <div class="timer-bar-outer">
+                                <div class="timer-bar-inner" id="timer-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="play-card">
+                        <div class="question-progress">
+                            <span class="progress-label" id="question-progress-text">Question 1 of 5</span>
+                            <div class="progress-bar-outer">
+                                <div class="progress-bar-inner" id="question-progress-bar"></div>
+                            </div>
+                        </div>
+
+                        <div class="question-box">
+                            <h2 id="question-text">Loading question...</h2>
+                        </div>
+
+                        <div class="options-grid" id="options-container">
+                            <!-- Dynamic choices loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="play-actions">
+                        <button id="btn-next-question" class="btn btn-secondary" disabled>
+                            Next Question <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: RESULT -->
+            <section id="view-result" class="view">
+                <div class="result-container">
+                    <div class="result-card">
+                        <div class="result-animation-box">
+                            <div class="circle-progress-container">
+                                <svg class="progress-ring" width="160" height="160">
+                                    <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.05)" stroke-width="12" fill="transparent" r="70" cx="80" cy="80"/>
+                                    <circle class="progress-ring__circle" id="result-score-ring" stroke="var(--primary-glow)" stroke-width="12" fill="transparent" r="70" cx="80" cy="80"/>
+                                </svg>
+                                <div class="circle-score-text">
+                                    <span id="result-score-percent">0%</span>
+                                    <span class="score-label">Score</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h2 id="result-headline">Congratulations!</h2>
+                        <p id="result-summary" class="result-summary">You scored 4 out of 5 questions correctly.</p>
+
+                        <div class="result-stats">
+                            <div class="stat-box">
+                                <span class="stat-value" id="stat-correct">0</span>
+                                <span class="stat-label">Correct</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-value" id="stat-incorrect">0</span>
+                                <span class="stat-label">Incorrect</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-value" id="stat-points">+0</span>
+                                <span class="stat-label">Rank Pts</span>
+                            </div>
+                        </div>
+
+                        <div class="result-actions">
+                            <button id="btn-result-dashboard" class="btn btn-primary">Dashboard</button>
+                            <button id="btn-result-retry" class="btn btn-secondary">Try Again</button>
+                        </div>
+                    </div>
+
+                    <!-- Answers Review -->
+                    <div class="review-section">
+                        <h3>Detailed Review</h3>
+                        <div class="review-list" id="review-list">
+                            <!-- Detailed reviews loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: CREATE QUIZ -->
+            <section id="view-create" class="view">
+                <div class="create-container">
+                    <div class="create-header">
+                        <button class="btn-back" id="btn-create-back">
+                            <i class="fa-solid fa-arrow-left"></i> Cancel
+                        </button>
+                        <h2>Create a Custom Quiz</h2>
+                    </div>
+
+                    <form id="create-quiz-form" onsubmit="return false;">
+                        <div class="form-card">
+                            <h3>Quiz Details</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="quiz-title">Quiz Title <span class="required">*</span></label>
+                                    <input type="text" id="quiz-title" required placeholder="e.g. JavaScript Advanced">
+                                </div>
+                                <div class="form-group">
+                                    <label for="quiz-category">Category <span class="required">*</span></label>
+                                    <input type="text" id="quiz-category" required placeholder="e.g. Technology, Pop Culture">
+                                </div>
+                                <div class="form-group">
+                                    <label for="quiz-difficulty">Difficulty <span class="required">*</span></label>
+                                    <select id="quiz-difficulty" required>
+                                        <option value="Easy">Easy</option>
+                                        <option value="Medium" selected>Medium</option>
+                                        <option value="Hard">Hard</option>
+                                    </select>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="quiz-description">Description</label>
+                                    <textarea id="quiz-description" rows="2" placeholder="Brief details about what the quiz tests..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-card" style="margin-top: 2rem;">
+                            <div class="questions-header">
+                                <h3>Questions</h3>
+                                <button type="button" class="btn btn-sm btn-outline" id="btn-add-question-field">
+                                    <i class="fa-solid fa-plus"></i> Add Question
+                                </button>
+                            </div>
+                            <div class="questions-list" id="create-questions-container">
+                                <!-- Dynamic question forms loaded here -->
+                            </div>
+                        </div>
+
+                        <div class="create-actions">
+                            <button type="button" class="btn btn-secondary" id="btn-create-cancel">Cancel</button>
+                            <button type="submit" class="btn btn-primary" id="btn-save-quiz">Save Quiz</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+        </main>
+        
+        <footer class="app-footer">
+            <p>&copy; 2026 TriviaVault. Powered by Spring Boot and Modern CSS.</p>
+        </footer>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-circle-check toast-icon" id="toast-icon"></i>
+        <span class="toast-message" id="toast-message">Action completed successfully!</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
